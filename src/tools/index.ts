@@ -5,7 +5,7 @@ import { logger } from '../lib/logger.js';
 /**
  * Tool definitions for the Gmail MCP Server
  *
- * Mapped to actual Scalekit Agent Actions tool names.
+ * Mapped to actual Scalekit tool names.
  * All available Gmail tools are read-only.
  */
 
