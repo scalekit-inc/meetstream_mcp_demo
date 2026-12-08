@@ -4,9 +4,9 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const scalekit = new Scalekit(
-  process.env.SK_ENV_URL!,
-  process.env.SK_CLIENT_ID!,
-  process.env.SK_CLIENT_SECRET!
+  process.env.SCALEKIT_ENVIRONMENT_URL!,
+  process.env.SCALEKIT_CLIENT_ID!,
+  process.env.SCALEKIT_CLIENT_SECRET!
 );
 
 async function main() {

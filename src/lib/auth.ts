@@ -97,8 +97,8 @@ oauthRouter.get('/oauth/authorize', async (req, res) => {
 
     // Scalekit requires a connection selector for SSO.
     // Use organizationId from env, or pass login_hint from query if provided.
-    if (process.env.SK_ORGANIZATION_ID) {
-      authOptions.organizationId = process.env.SK_ORGANIZATION_ID;
+    if (process.env.SCALEKIT_ORGANIZATION_ID) {
+      authOptions.organizationId = process.env.SCALEKIT_ORGANIZATION_ID;
     } else if (req.query.login_hint) {
       authOptions.loginHint = req.query.login_hint as string;
     }

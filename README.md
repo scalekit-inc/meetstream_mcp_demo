@@ -41,9 +41,9 @@ Fill in your `.env`:
 
 ```env
 # Scalekit credentials (from Scalekit dashboard)
-SK_ENV_URL=https://your-env.scalekit.dev
-SK_CLIENT_ID=skc_your_client_id
-SK_CLIENT_SECRET=test_your_client_secret
+SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.dev
+SCALEKIT_CLIENT_ID=skc_your_client_id
+SCALEKIT_CLIENT_SECRET=test_your_client_secret
 
 # Server
 PORT=3002
@@ -250,7 +250,7 @@ Enter your server URL and OAuth details in the inspector to test tools interacti
 ### "Token validation failed" / unexpected "aud" claim
 - The server tries multiple audience values (PUBLIC_URL, MCP_SERVER_ID, resource URL)
 - Verify `PUBLIC_URL` and `MCP_SERVER_ID` in `.env` are correct
-- Check `SK_ENV_URL` is correct
+- Check `SCALEKIT_ENVIRONMENT_URL` is correct
 
 ### "Gmail account is not connected yet"
 - The user needs to click the authorization link returned by the tool
@@ -263,7 +263,7 @@ Enter your server URL and OAuth details in the inspector to test tools interacti
 
 ### "invalid_connection_selector"
 - Switch to **Full Stack Auth** mode in Scalekit dashboard
-- Or set `SK_ORGANIZATION_ID` in `.env` if using Modular Auth
+- Or set `SCALEKIT_ORGANIZATION_ID` in `.env` if using Modular Auth
 
 ## License
 
