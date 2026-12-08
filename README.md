@@ -1,11 +1,11 @@
 # Gmail MCP Server
 
-A Model Context Protocol (MCP) server that provides secure, OAuth 2.0-authenticated read access to Gmail via Scalekit's Agent Actions (tool calling). Built as a demo for Meetstream.ai integration.
+A Model Context Protocol (MCP) server that provides secure, OAuth 2.0-authenticated read access to Gmail via Scalekit tool calling. Built as a demo for Meetstream.ai integration.
 
 ## Features
 
 - **OAuth 2.0 Authentication** via Scalekit MCP Auth (Full Stack Auth)
-- **Automatic Gmail Connection** — prompts users to connect their Google account on first use via Scalekit Agent Auth
+- **Automatic Gmail Connection** — prompts users to connect their Google account on first use via Scalekit
 - **8 Gmail Tools** via Scalekit Tool Calling (no direct Gmail API calls):
   - Fetch emails, get message by ID
   - List and get threads
@@ -20,7 +20,7 @@ A Model Context Protocol (MCP) server that provides secure, OAuth 2.0-authentica
 - **Node.js** 18.0.0 or higher
 - **Scalekit Account** ([app.scalekit.com](https://app.scalekit.com)) with:
   - An application configured for Full Stack Auth
-  - Google Mail connection enabled in Agent Actions
+  - Google Mail connection enabled in Scalekit
 - **(Optional) ngrok** for local development with a public URL
 
 ## Quick Start
@@ -63,7 +63,7 @@ PROTECTED_RESOURCE_METADATA={"authorization_servers":["https://your-env.scalekit
 3. Add redirect URLs:
    - `http://localhost:3002/oauth/callback` (local dev)
    - Your production callback URL when deploying
-4. Enable **Google Mail** as a connection in Agent Actions
+4. Enable **Google Mail** as a connection in Scalekit
 5. Register supported scopes: `openid`, `profile`, `email`, `gmail:read`
 
 ### 4. Run
@@ -118,7 +118,7 @@ All tools require the `gmail:read` scope.
 The server has two authentication layers:
 
 1. **MCP Auth** (Scalekit OAuth) — authenticates the user to the MCP server
-2. **Gmail Connection** (Scalekit Agent Auth) — connects the user's Google account for Gmail access
+2. **Gmail Connection** (Scalekit) — connects the user's Google account for Gmail access
 
 ```
 ┌──────────────┐
@@ -137,8 +137,7 @@ The server has two authentication layers:
        ▼
 ┌──────────────┐
 │  Scalekit    │  5. Executes gmail_* tool via actions.executeTool()
-│  Agent       │     using the Scalekit Node SDK
-│  Actions     │
+│              │     using the Scalekit Node SDK
 └──────┬───────┘
        │ 6. Returns Gmail data
        ▼
@@ -260,7 +259,7 @@ Enter your server URL and OAuth details in the inspector to test tools interacti
 
 ### "failed to get tool: tool_name"
 - Run `npx tsx scripts/list-tools.ts` to see available tools in your Scalekit environment
-- Verify Google Mail is enabled as a connection in Agent Actions
+- Verify Google Mail is enabled as a connection in Scalekit
 
 ### "invalid_connection_selector"
 - Switch to **Full Stack Auth** mode in Scalekit dashboard

@@ -64,7 +64,7 @@ export async function ensureGmailConnected(userId: string): Promise<{ connected:
 }
 
 /**
- * Execute a Gmail tool via Scalekit Agent Actions SDK
+ * Execute a Gmail tool via Scalekit SDK
  */
 export async function executeScalekitTool(
   userId: string,
